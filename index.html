@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Nyelip Garut Kota</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100%;overflow:hidden;background:#1a1226;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+  #game{position:fixed;inset:0}
+  canvas{display:block}
+  .hud{position:fixed;z-index:10;color:#fff;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+  #hud-left{top:calc(10px + env(safe-area-inset-top));left:12px}
+  #score{font-size:30px;font-weight:800;line-height:1;letter-spacing:.5px}
+  #combo{font-size:16px;font-weight:700;color:#ffd23f;margin-top:3px;min-height:20px}
+  #lives{font-size:15px;margin-top:2px;letter-spacing:2px}
+  #hud-right{top:calc(10px + env(safe-area-inset-top));right:12px;text-align:right}
+  #speed{font-size:30px;font-weight:800;line-height:1}
+  #speed small{font-size:13px;font-weight:600;opacity:.85}
+  #dist{font-size:14px;font-weight:600;opacity:.92;margin-top:3px}
+  #road{top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(10,60,35,.82);border:2px solid #e8f5e9;border-radius:8px;padding:5px 16px;font-size:16px;font-weight:700;white-space:nowrap}
+  #popup{top:34%;left:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;color:#ffd23f;opacity:0;transition:opacity .15s;text-align:center}
+  #roadbanner{top:20%;left:50%;transform:translateX(-50%);background:rgba(10,60,35,.88);border:2px solid #fff;border-radius:10px;padding:8px 22px;font-size:22px;font-weight:800;opacity:0;transition:opacity .3s;white-space:nowrap}
+  #mute{position:fixed;z-index:20;bottom:calc(14px + env(safe-area-inset-bottom));left:12px;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.45);color:#fff;font-size:19px;cursor:pointer;pointer-events:auto}
+  .touchbtn{position:fixed;z-index:15;bottom:calc(18px + env(safe-area-inset-bottom));width:78px;height:78px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.35);color:#fff;font-weight:800;font-size:15px;display:none;align-items:center;justify-content:center;pointer-events:auto}
+  .touchbtn.on{background:rgba(255,210,63,.55)}
+  #btn-rem{right:106px}
+  #btn-gas{right:16px;width:92px;height:92px;background:rgba(20,120,50,.4)}
+  body.touch .touchbtn{display:flex}
+  .overlay{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(26,10,40,.55),rgba(10,5,20,.82));color:#fff;text-align:center;padding:20px}
+  .overlay h1{font-size:clamp(38px,9vw,68px);font-weight:900;line-height:1.02;color:#ffd23f;text-shadow:0 4px 0 #b3541e,0 8px 24px rgba(0,0,0,.8);letter-spacing:.5px}
+  .overlay h2{font-size:clamp(15px,4vw,20px);font-weight:700;margin-top:6px;color:#ffe9b0}
+  .overlay p{max-width:520px;font-size:15px;line-height:1.55;margin-top:14px;color:#f3efff}
+  .overlay .best{margin-top:12px;font-size:16px;font-weight:700;color:#8be9c9}
+  .bigbtn{margin-top:22px;background:#ffb703;color:#3a1c00;border:none;border-radius:14px;padding:16px 52px;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #b3541e,0 12px 28px rgba(0,0,0,.5)}
+  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #b3541e}
+  #gameover{display:none}
+  #finalscore{font-size:52px;font-weight:900;color:#ffd23f;margin-top:8px;line-height:1}
+  .keys{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:1px 8px;font-weight:700;font-size:13px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="game"></div>
+
+<div class="hud" id="hud-left">
+  <div id="score">0</div>
+  <div id="combo"></div>
+  <div id="lives">❤️❤️❤️</div>
+</div>
+<div class="hud" id="hud-right">
+  <div id="speed">0 <small>km/j</small></div>
+  <div id="dist">0 m</div>
+</div>
+<div class="hud" id="road">Jl. Ahmad Yani</div>
+<div class="hud" id="popup"></div>
+<div class="hud" id="roadbanner"></div>
+<button id="mute" title="Suara">🔊</button>
+<div class="touchbtn" id="btn-rem">REM</div>
+<div class="touchbtn" id="btn-gas">GAS</div>
+
+<div class="overlay" id="menu">
+  <h1>NYELIP<br>GARUT KOTA</h1>
+  <h2>Salip mepet di jalanan Garut, jangan sampai nyenggol!</h2>
+  <p>Motoran dari <b>Jl. Ahmad Yani</b> lewat <b>Jl. Ciledug</b>, <b>Alun-Alun Garut</b>, sampai <b>Jl. Papandayan</b>. Makin mepet dan makin kencang nyalipnya, makin besar poin. Nyalip beruntun bikin <b>kombo</b> naik. Nabrak 3 kali, run selesai.</p>
+  <p><span class="keys">←</span> <span class="keys">→</span> pindah lajur &nbsp; <span class="keys">↑</span> gas &nbsp; <span class="keys">↓</span> rem &nbsp; <span class="keys">H</span> klakson<br>Di HP: geser kiri-kanan buat nyelip, tahan GAS / REM.</p>
+  <div class="best" id="menu-best"></div>
+  <button class="bigbtn" id="btn-start">MULAI NYELIP</button>
+</div>
+
+<div class="overlay" id="gameover">
+  <h1>NABRAK!</h1>
+  <div id="finalscore">0</div>
+  <p id="finaldetail"></p>
+  <div class="best" id="over-best"></div>
+  <button class="bigbtn" id="btn-restart">NYELIP LAGI</button>
+</div>
+
+<script type="module" src="./game.js"></script>
+</body>
+</html>
