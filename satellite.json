@@ -1,0 +1,11 @@
+{
+  "file": "assets/ground-osm.jpg",
+  "bounds": {"minX": -1007.8, "maxX": 812.2, "minY": -943.7, "maxY": 863.5},
+  "attribution": "© OpenStreetMap contributors",
+  "zoom": null,
+  "source": "Fallback tekstur tanah yang dirender dari poligon OSM (bukan citra satelit). Tile Esri World Imagery tidak dibundel karena ketentuan Esri melarang harvest/redistribusi/self-host tile basemap; bounds disamakan dengan grid tile zoom 18 yang mencakup x -950..800, y -850..850 m.",
+  "equivalentZoom": 18,
+  "width": 3072,
+  "height": 3072,
+  "orientation": "Gambar utara di atas: tepi kiri=minX, kanan=maxX, atas=maxY, bawah=minY (meter lokal, x timur, y utara). Di three.js: PlaneGeometry(1820, 1807.2), rotation.x=-PI/2, posisi x=-97.8, z=40.1 (z=-y)."
+}

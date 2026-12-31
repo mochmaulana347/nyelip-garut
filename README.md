@@ -18,3 +18,9 @@ Deploy Vercel dicoba 2026-12-31, ditolak 403: scope tim `mochmaulana347s-project
 
 ## Versi 2,5D
 Kendaraan, fasad ruko Garut, langit sore gunung, dan aspal memakai gambar generate original di `assets/` (sprite billboard, bayangan kontak, pantulan lampu rem, kabut sore). Skor nyalip mepet di atas 25 km/jam, kombo 3 detik pengali sampai x5.
+
+## Open World Garut Kota (OSM)
+Bentuk jalan/bangunan dari OpenStreetMap radius 800 m sekitar Alun-Alun Garut (3.019 bangunan, 291 jalan, 32 POI), data lokal `osm-garut.json`. Detail render ~100 m (chunk culling + fog). Siang hari gaya Street View: kartu alamat, minimap, kompas, zoom, label jalan/POI, detail kecil trotoar/pohon/tiang kabel/gerobak/becak/baliho/rambu. © kontributor OpenStreetMap.
+
+## Simulator Jalan-Jalan Garut (sim1)
+Replikasi dari peta: 3.019 bangunan footprint OSM + atap per bentuk, 291 jalan geometri OSM, 42 area (park/pitch/parking/water/school), 4 lampu lalu lintas, tanah `assets/ground-osm.jpg` dirender dari poligon OSM pada bounds grid zoom 18 (tile satelit Esri tidak dibundel: ketentuan Esri melarang harvest/redistribusi/self-host tile). Mode jalan kaki (WASD+drag, joystick HP) dan motor (tombol/M), minimap peta asli, kartu alamat jalan terdekat, pin POI, kompas, zoom. Spawn Jl. Ahmad Yani; `?at=alun|ciledug`, `?mode=motor`, `?lowfx=1`. Atribusi: © OpenStreetMap contributors.
