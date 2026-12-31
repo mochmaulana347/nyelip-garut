@@ -15,3 +15,6 @@ Tambah `?lowfx=1` buat mode hemat efek (tanpa bayangan/antialias). Game juga oto
 
 ## Status deploy
 Deploy Vercel dicoba 2026-12-31, ditolak 403: scope tim `mochmaulana347s-projects` minta re-autentikasi. Perlu user menyetujui akses tim lagi di konektor Vercel, lalu deploy diulang (file siap: index.html + game.js).
+
+## Versi 2,5D
+Kendaraan, fasad ruko Garut, langit sore gunung, dan aspal memakai gambar generate original di `assets/` (sprite billboard, bayangan kontak, pantulan lampu rem, kabut sore). Skor nyalip mepet di atas 25 km/jam, kombo 3 detik pengali sampai x5.
